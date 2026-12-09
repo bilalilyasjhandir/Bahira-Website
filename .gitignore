@@ -28,8 +28,9 @@ next-env.d.ts
 /public/icon-maskable-512.png
 /public/site.webmanifest
 
-# Made by scripts/build-images.mjs from content/photos/
-/public/img/
+# Made by scripts/build-images.mjs from content/photos/. The images themselves (public/img/)
+# ARE committed: Vercel serves the exact files checked on the laptop, and its build doesn't
+# spend 25 minutes making them again (with slightly different, heavier results).
 /src/generated/
 
 # Screenshots from pnpm shots

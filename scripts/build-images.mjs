@@ -78,17 +78,29 @@ function listCovers() {
 const produced = new Set();
 const lowered = [];
 
-async function write(pipeline, file) {
+// The images are made on the laptop and committed (public/img/). Vercel's build only reuses
+// them: there, making them took 25 minutes on two cores, and its encoder gave slightly
+// different, heavier files (the English Get involved page went 3 KB over its budget).
+const onVercel = process.env.VERCEL === "1";
+const missing = [];
+
+/** True if the file must be made here; on Vercel, notes it as missing instead. */
+function mustMake(file) {
   produced.add(file);
-  if (fs.existsSync(file)) return; // same hash, same settings: already made
+  if (fs.existsSync(file)) return false; // same hash, same settings: already made
+  if (onVercel) missing.push(toPosix(path.relative(root, file)));
+  return !onVercel;
+}
+
+async function write(pipeline, file) {
+  if (!mustMake(file)) return;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   await pipeline.toFile(file);
 }
 
 /** An AVIF version of a photo, kept within the hero budget (SETTINGS.heroBudget). */
 async function writeAvif(buffer, width, file) {
-  produced.add(file);
-  if (fs.existsSync(file)) return;
+  if (!mustMake(file)) return;
   const { maxWidth, maxBytes, minQuality } = SETTINGS.heroBudget;
   let quality = SETTINGS.avif.quality;
   let data;
@@ -155,6 +167,14 @@ for (const file of photos) {
     );
     manifest.share[key] = { ...SHARE, src: `/img/${toPosix(path.relative(outDir, out))}` };
   }
+}
+
+if (missing.length) {
+  console.error(
+    `build-images: ${missing.length} images are not in public/img/, for example ${missing[0]}.\n` +
+      "  Run pnpm build on the laptop and commit public/img/ with the photos.",
+  );
+  process.exit(1);
 }
 
 const missingCovers = [...covers.keys()].filter((cover) => !manifest.photos[cover]);

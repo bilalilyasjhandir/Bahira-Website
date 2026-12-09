@@ -78,6 +78,7 @@ Commands (keep this list in step with package.json):
   - no proxy/middleware;
   - no headers, redirects or rewrites in next.config (host headers live in `vercel.json`; the host is Vercel's free plan, on Bilal's personal account, deployed from his private GitHub repo: every push to main goes live);
   - Vercel's build settings are in `vercel.json` too: framework none, `pnpm build:release`, output `out`, `trailingSlash`. Keep them there, not in the dashboard;
+  - the images in `public/img/` are made on the laptop and committed. On Vercel (`VERCEL=1`), `build-images` only reuses them and stops if one is missing: Vercel's first build spent 24 minutes making them on two cores, and its encoder made them a little heavier (Get involved went to 300.2 of 300 KB). So after adding or changing a photo, run `pnpm build` and commit `public/img/` with it;
   - no built-in image optimiser.
 - **Dynamic routes:** every one has `generateStaticParams` and `dynamicParams = false`. `trailingSlash` is `true`.
 - **Images:** only through `<Photo>`, using the versions `scripts/build-images.mjs` generates. Originals are never served.
@@ -184,7 +185,8 @@ content/updates/{en,ur,skr}/*.md   facts, story and photos in en/; translations 
 content/photos/<topic>/   the crops; crops.yaml says which original and how each is cut
 data/org.yaml             site address, contacts, wallets, socials, registration, donations switch,
                           Web3Forms key, helplines (each with the date it was checked and its source)
-public/                   copies from brand/ and generated images (not committed)
+public/                   copies from brand/ (not committed); public/img/, the images build-images makes
+                          on the laptop (committed: the Vercel build only reuses them, see Phase 6)
 scripts/                  sync-brand, crop-photos, build-images, subset-fonts.py, check-content,
                           check-site, shots, preview, review-sheet, lib/ (gps, html, static-server)
 review/                   the review sheet from pnpm review (git-ignored)
