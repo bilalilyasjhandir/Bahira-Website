@@ -1,4 +1,9 @@
 {
+  "framework": null,
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build:release",
+  "outputDirectory": "out",
+  "trailingSlash": true,
   "headers": [
     {
       "source": "/(.*)",

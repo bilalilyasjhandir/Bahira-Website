@@ -76,7 +76,8 @@ Commands (keep this list in step with package.json):
 - **Server Components by default.** `'use client'` only for the menu, the copy button and the form enhancement. The only other script of ours is FontWait's inline script on Urdu and Saraiki pages.
 - **Static export limits:**
   - no proxy/middleware;
-  - no headers, redirects or rewrites in next.config (host headers live in `vercel.json`; the host is Vercel's free plan);
+  - no headers, redirects or rewrites in next.config (host headers live in `vercel.json`; the host is Vercel's free plan, on Bilal's personal account, deployed from his private GitHub repo: every push to main goes live);
+  - Vercel's build settings are in `vercel.json` too: framework none, `pnpm build:release`, output `out`, `trailingSlash`. Keep them there, not in the dashboard;
   - no built-in image optimiser.
 - **Dynamic routes:** every one has `generateStaticParams` and `dynamicParams = false`. `trailingSlash` is `true`.
 - **Images:** only through `<Photo>`, using the versions `scripts/build-images.mjs` generates. Originals are never served.

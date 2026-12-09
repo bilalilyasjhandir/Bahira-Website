@@ -3,9 +3,10 @@
 # The build checks this file (src/lib/org.ts) and stops if something is missing or wrong.
 
 site:
-  # The website's public address. It starts as the free Vercel address and is changed
-  # here, and only here, if a domain is bought.
-  url: https://bahira-foundation.vercel.app # [[TODO: set the real address when the site is first deployed]]
+  # The website's public address. It starts as the free Vercel address (the Vercel project
+  # is named bahira-foundation, 9 Dec 2026) and is changed here, and only here, if a
+  # domain is bought.
+  url: https://bahira-foundation.vercel.app
 
 organisation:
   founded: "2025-12-10" # Human Rights Day
