@@ -121,7 +121,7 @@ ______
 
 - [x] **Web3Forms access key:** received on 15 Nov 2026 and connected. How it was made, in case it is ever needed again:
   1. Log in at web3forms.com with the foundation's Google account, bahirafoundationbwp@gmail.com. Messages go to the email you log in with, and the Privacy page says they arrive there.
-  2. On "Create Your Form": any form name (e.g. "Bahira website"). As the website URL, type `https://bahira-foundation.vercel.app`, the address the site will have, not localhost. It doesn't need to be live yet; on the free plan this field doesn't block anything, and you can change it later if we buy a domain.
+  2. On "Create Your Form": any form name (e.g. "Bahira website"). As the website URL, type the site's address (it was `https://bahira-foundation.vercel.app` when the key was made; the site now lives at `https://bahirafoundation.vercel.app`), not localhost. It doesn't need to be live yet; on the free plan this field doesn't block anything, and you can change it later if we buy a domain.
   3. Copy the form's access key, a long code like `1a2b3c4d-5e6f-…`, and send it to me. It goes in `data/org.yaml`. It is not a secret: it can only send messages to the foundation's own email.
-- [ ] **Vercel account** for the free hosting, with two-step login turned on.
-- [ ] **Optional: a domain name**, e.g. a .com or a .org (about $10–15 a year). Without one, the site lives at a free `…vercel.app` address. We decide this once the website is finalised: ______
+- [x] **Vercel account:** Bilal's personal account (9 Dec 2026). Still to do: turn on two-step login.
+- [ ] **Optional: a domain name**, e.g. a .com or a .org (about $10–15 a year). Without one, the site lives at a free `…vercel.app` address. Decided 10 Dec 2026: no domain for now; the site lives at `https://bahirafoundation.vercel.app`.
